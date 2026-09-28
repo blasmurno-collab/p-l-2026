@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Superficies claras (Agrology design system) */
+  --bg-deep: #eceff5;
+  --bg-page: #f5f6fa;
+  --bg-panel: #ffffff;
+  --bg-panel-2: #ffffff;
+  --bg-raised: #ffffff;
+  --bg-sunken: #f3f5f9;
+
+  /* Acentos de marca */
+  --ember: #ff4c24;
+  --ember-soft: #e63a14;     /* ember-600 — legible sobre claro */
+  --amber: #c9761a;
+  --indigo: #4f578f;
+  --violet: #5b3f7a;
+  --verde: #2f9e6b;
+  --verde-bright: #1d6644;   /* positivo sobre claro */
+  --sky: #4f7bc4;
+
+  /* Texto (neutros fríos) */
+  --text-strong: #0f1626;
+  --text-body: #353d4f;
+  --text-muted: #636e85;
+  --text-subtle: #8b95ab;
+
+  /* Bordes */
+  --border-subtle: #eef0f5;
+  --border-default: #e2e6ee;
+  --border-strong: #d4d9e4;
+
+  /* Estado */
+  --pos: #1f8f5f;
+  --neg: #d92d20;
+  --warn: #c9761a;
+
+  /* Auxiliares de gráficos */
+  --grid-line: rgba(15, 22, 38, 0.07);
+  --track: rgba(15, 22, 38, 0.08);
+  --track-strong: rgba(15, 22, 38, 0.14);
+  --cursor-fill: rgba(15, 22, 38, 0.04);
+
+  --font-display: "Funnel Display", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+
+  --gradient-thermal: linear-gradient(135deg,#313467 0%,#5b3f7a 24%,#ff4c24 56%,#ff6a3c 70%,#f5b670 100%);
+  --gradient-ink: linear-gradient(160deg, #11151f 0%, #080b14 70%);
+  --gradient-glow: radial-gradient(120% 120% at 30% 10%, rgba(255,76,36,0.22) 0%, rgba(49,52,103,0.18) 45%, transparent 72%);
+
+  /* Shadcn/Cult-UI compat */
+  --radius: 0.875rem;
+  --card: 255 255 255;
+  --secondary: 243 245 249;
+
+  /* Sombras frías y suaves */
+  --shadow-sm: 0 1px 2px rgba(15,22,38,0.05), 0 1px 3px rgba(15,22,38,0.04);
+  --shadow-md: 0 2px 6px rgba(15,22,38,0.05), 0 10px 24px rgba(15,22,38,0.06);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-page);
+  color: var(--text-body);
+  font-family: var(--font-display);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "tnum" 1;
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--bg-page); }
+::-webkit-scrollbar-thumb { background: #d4d9e4; border-radius: 999px; border: 2px solid var(--bg-page); }
+::-webkit-scrollbar-thumb:hover { background: #b4bccd; }
+
+.tnum { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+.mono { font-family: var(--font-mono); }
+
+/* Panel — tarjeta blanca con hairline + sombra suave */
+.panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-default);
+  border-radius: 14px;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+}
+.panel-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 18px; border-bottom: 1px solid var(--border-subtle);
+}
+.panel-title {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--text-muted);
+}
+.eyebrow {
+  font-size: 10px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--text-subtle);
+}
+
+.glow-ember { box-shadow: 0 0 0 1px rgba(255,76,36,0.22), 0 10px 30px rgba(255,76,36,0.10); }
+
+@keyframes pulse-dot {
+  0%,100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.82); }
+}
+.live-dot { animation: pulse-dot 1.8s ease-in-out infinite; }
+
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(15,22,38,0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15,22,38,0.022) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Hero oscuro con glow ember — usado en la pantalla de login */
+.auth-hero {
+  background: var(--gradient-ink);
+  position: relative;
+  overflow: hidden;
+}
+.auth-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gradient-glow);
+  pointer-events: none;
+}
+
+.recharts-default-tooltip {
+  background: var(--bg-raised) !important;
+  border: 1px solid var(--border-default) !important;
+  border-radius: 10px !important;
+  box-shadow: var(--shadow-md) !important;
+}
+.recharts-cartesian-axis-tick-value { fill: var(--text-subtle); font-size: 11px; }
+
+/* Funnel Display loaded via next/font/google in layout.tsx */
