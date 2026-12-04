@@ -20,11 +20,11 @@ drop policy if exists "allowed users write" on revenue_actuals;
 drop policy if exists "allowed users update" on revenue_actuals;
 
 create policy "allowed users read" on revenue_actuals for select
-  using (auth.jwt() ->> 'email' in ('blas.murno@agrology.com', 'lionel.zaga@agrology.com', 'genaro.malpeli@agrology.com', 'natalia.greco@agrology.com', 'ngreco@agrology.com'));
+  using (auth.jwt() ->> 'email' in ('blas.murno@agrology.com', 'lionel.zaga@agrology.com', 'natalia.greco@agrology.com', 'ngreco@agrology.com', 'anibal.guanca@agrology.com', 'felipe.belamendia@agrology.com', 'nahuel.ponce@agrology.com', 'fermin.perez@agrology.com'));
 
 create policy "allowed users write" on revenue_actuals for insert
-  with check (auth.jwt() ->> 'email' in ('blas.murno@agrology.com', 'lionel.zaga@agrology.com', 'genaro.malpeli@agrology.com', 'natalia.greco@agrology.com', 'ngreco@agrology.com'));
+  with check (auth.jwt() ->> 'email' in ('blas.murno@agrology.com', 'lionel.zaga@agrology.com', 'natalia.greco@agrology.com', 'ngreco@agrology.com', 'anibal.guanca@agrology.com', 'felipe.belamendia@agrology.com', 'nahuel.ponce@agrology.com', 'fermin.perez@agrology.com'));
 
 create policy "allowed users update" on revenue_actuals for update
-  using (auth.jwt() ->> 'email' in ('blas.murno@agrology.com', 'lionel.zaga@agrology.com', 'genaro.malpeli@agrology.com', 'natalia.greco@agrology.com', 'ngreco@agrology.com'))
-  with check (auth.jwt() ->> 'email' in ('blas.murno@agrology.com', 'lionel.zaga@agrology.com', 'genaro.malpeli@agrology.com', 'natalia.greco@agrology.com', 'ngreco@agrology.com'));
+  using (auth.jwt() ->> 'email' in ('blas.murno@agrology.com', 'lionel.zaga@agrology.com', 'natalia.greco@agrology.com', 'ngreco@agrology.com', 'anibal.guanca@agrology.com', 'felipe.belamendia@agrology.com', 'nahuel.ponce@agrology.com', 'fermin.perez@agrology.com'))
+  with check (auth.jwt() ->> 'email' in ('blas.murno@agrology.com', 'lionel.zaga@agrology.com', 'natalia.greco@agrology.com', 'ngreco@agrology.com', 'anibal.guanca@agrology.com', 'felipe.belamendia@agrology.com', 'nahuel.ponce@agrology.com', 'fermin.perez@agrology.com'));
