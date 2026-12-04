@@ -5,9 +5,12 @@ import { getSupabase } from "./supabase";
 export const ALLOWED_EMAILS = [
   "blas.murno@agrology.com",
   "lionel.zaga@agrology.com",
-  "genaro.malpeli@agrology.com",
   "natalia.greco@agrology.com",
   "ngreco@agrology.com",
+  "anibal.guanca@agrology.com",
+  "felipe.belamendia@agrology.com",
+  "nahuel.ponce@agrology.com",
+  "fermin.perez@agrology.com",
 ];
 
 export function isAllowed(email?: string | null): boolean {
