@@ -11,6 +11,7 @@ export const ALLOWED_EMAILS = [
   "felipe.belamendia@agrology.com",
   "nahuel.ponce@agrology.com",
   "fermin.perez@agrology.com",
+  "manuel.morales@agrology.com",
 ];
 
 export function isAllowed(email?: string | null): boolean {
